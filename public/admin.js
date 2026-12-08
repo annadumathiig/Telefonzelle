@@ -201,7 +201,7 @@
       div.className = "call";
       const dur = log.dauerSekunden != null ? `${Math.floor(log.dauerSekunden / 60)}:${pad(log.dauerSekunden % 60)} min` : "";
       const own = recs.filter((x) => x.session === s);
-      div.innerHTML = `<div class="call-head"><strong>${fmtSession(s)}</strong><span class="right"><small>${dur}${log.sprache ? " · " + String(log.sprache).toUpperCase() : ""}${log.aufgelegt ? " · aufgelegt" : ""}</small><button class="danger del">Löschen</button></span></div>`;
+      div.innerHTML = `<div class="call-head"><strong>${esc(fmtSession(s))}</strong><span class="right"><small>${esc(dur)}${log.sprache ? " · " + esc(String(log.sprache).toUpperCase()) : ""}${log.aufgelegt ? " · aufgelegt" : ""}</small><button class="danger del">Löschen</button></span></div>`;
       div.querySelector(".del").onclick = () => deleteCall(s);
       if (!own.length) div.insertAdjacentHTML("beforeend", '<p class="note">Keine Aufnahme (vor der ersten Antwort aufgelegt).</p>');
       for (const r of own) {
